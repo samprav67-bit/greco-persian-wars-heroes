@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>История в лицах — Герои греко-персидских войн</title>
+  <meta name="description" content="Интерактивный исторический проект о героях греко-персидских войн (499–449 гг. до н. э.): царь Леонид I, Мильтиад, Фемистокл и Фидиппид.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Верхняя навигация -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="История в лицах — наверх">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.3" opacity="0.5"/>
+            <path d="M18 6C12.5 6 9.5 10.2 9.5 15.5V22.5L13.5 27.5H16V20.5C14.8 19.6 14 18.2 14 16.5H16.8V27.5H19.2V16.5H22C22 18.2 21.2 19.6 20 20.5V27.5H22.5L26.5 22.5V15.5C26.5 10.2 23.5 6 18 6Z" fill="currentColor"/>
+            <path d="M11 8.5C13.8 4.6 22.2 4.6 25 8.5" stroke="#A63422" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">История в лицах</span>
+          <span class="brand-sub">Греко-персидские войны</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация по разделам">
+        <a href="#heroes">Герои</a>
+        <a href="#story">История</a>
+        <a href="#tactics">Схема битвы</a>
+        <a href="#arsenal">Военное искусство</a>
+        <a href="#timeline">Хронология</a>
+        <a href="#quiz">Викторина</a>
+      </nav>
+
+      <a href="#tactics" class="btn btn-primary btn-sm header-cta">Схемы сражений</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Шапка и выбор героя -->
+    <section class="hero-masthead" id="heroes">
+      <div class="container">
+        <div class="masthead-top">
+          <p class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            499 – 449 гг. до н. э. · Эллада против Персидской державы
+          </p>
+          <h1 class="masthead-title">
+            Герои греко-персидских войн
+          </h1>
+          <p class="masthead-lead">
+            Цари, стратеги и простые воины, остановившие вторжение крупнейшей империи Древнего мира. Выберите героя, чтобы узнать историю его подвига, разобрать тактику решающего сражения и погрузиться в эпоху классической Эллады.
+          </p>
+        </div>
+
+        <div class="hero-selector-header">
+          <span class="selector-label">Галерея героев Эллады:</span>
+          <span class="selector-hint">Нажмите на портрет, чтобы открыть досье и карту сражения</span>
+        </div>
+
+        <div class="hero-switcher" id="heroSwitcher" role="tablist" aria-label="Выбор героя">
+          <!-- Генерируется из data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Декоративный греческий меандр -->
+    <div class="meander-divider" aria-hidden="true"></div>
+
+    <!-- Основное досье героя -->
+    <section class="dossier-section" id="story">
+      <div class="container">
+        <div class="dossier-grid">
+          <!-- Левая колонка: картина + паспорт героя -->
+          <aside class="dossier-sidebar">
+            <figure class="museum-frame">
+              <div class="museum-frame-inner">
+                <img id="heroImage" src="" alt="" loading="eager">
+                <span class="frame-badge" id="heroRoleBadge"></span>
+              </div>
+              <figcaption class="frame-caption" id="heroCaption"></figcaption>
+            </figure>
+
+            <div class="passport-card">
+              <div class="passport-header">
+                <span class="passport-kicker">Историческое досье</span>
+                <span class="passport-era" id="heroYears"></span>
+              </div>
+              <dl class="passport-list" id="heroPassport">
+                <!-- Заполняется из app.js -->
+              </dl>
+            </div>
+          </aside>
+
+          <!-- Правая колонка: биография и подвиг -->
+          <article class="dossier-content">
+            <div class="dossier-heading">
+              <div class="dossier-meta-row">
+                <span class="meta-pill meta-pill-accent" id="heroBattleDate"></span>
+                <span class="meta-pill" id="heroPolisPill"></span>
+              </div>
+              <h2 class="hero-name" id="heroName"></h2>
+              <p class="hero-epithet" id="heroEpithet"></p>
+              <p class="hero-lead" id="heroLead"></p>
+            </div>
+
+            <div class="chapters-list" id="heroChapters">
+              <!-- 4 главы -->
+            </div>
+
+            <!-- Крылатая цитата -->
+            <blockquote class="epigraph-card" id="heroQuoteCard">
+              <span class="epigraph-mark" aria-hidden="true">“</span>
+              <p class="epigraph-text" id="heroQuoteText"></p>
+              <div class="epigraph-greek">
+                <span class="greek-original" id="heroQuoteGreek"></span>
+                <span class="greek-translit" id="heroQuoteTranslit"></span>
+              </div>
+              <footer class="epigraph-context" id="heroQuoteContext"></footer>
+            </blockquote>
+
+            <!-- Исторический факт -->
+            <div class="bonus-fact-card">
+              <div class="bonus-icon" aria-hidden="true">★</div>
+              <div>
+                <h3 class="bonus-title" id="heroBonusTitle"></h3>
+                <p class="bonus-text" id="heroBonusText"></p>
+              </div>
+            </div>
+
+            <div class="dossier-actions">
+              <a href="#tactics" class="btn btn-primary">Смотреть схему битвы ↓</a>
+              <a href="#arsenal" class="btn btn-secondary">Военное искусство эпохи →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактивная тактическая схема сражения / маршрута -->
+    <section class="tactics-section" id="tactics">
+      <div class="container">
+        <div class="section-header section-header-dark">
+          <div>
+            <p class="eyebrow eyebrow-light">Реконструкция событий · Шаг за шагом</p>
+            <h2 class="section-title section-title-light" id="tacticsTitle">Ход сражения</h2>
+          </div>
+          <p class="section-subtitle section-subtitle-light">
+            Переключайте этапы или запустите автопоказ, чтобы проследить ключевые манёвры, решившие исход битвы.
+          </p>
+        </div>
+
+        <div class="tactics-layout">
+          <div class="tactics-stage">
+            <div class="svg-canvas-wrap" id="battleSvgContainer" aria-live="polite">
+              <!-- Интерактивная SVG-схема рендерится в app.js -->
+            </div>
+            <div class="tactics-stage-bar">
+              <div class="tactics-legend" id="tacticsLegend"></div>
+              <div class="tactics-playback">
+                <button type="button" class="btn-icon" id="prevStepBtn" aria-label="Предыдущий шаг">← Назад</button>
+                <button type="button" class="btn-icon btn-icon-accent" id="autoPlayBtn">▶ Автопоказ</button>
+                <button type="button" class="btn-icon" id="nextStepBtn" aria-label="Следующий шаг">Далее →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tactics-panel">
+            <div class="step-tabs" id="tacticsStepsNav" role="tablist" aria-label="Этапы сражения">
+              <!-- 4 шага -->
+            </div>
+
+            <div class="tactics-detail-card">
+              <span class="tactics-stat-badge" id="tacticsStat"></span>
+              <h3 class="tactics-step-title" id="tacticsStepTitle"></h3>
+              <p class="tactics-step-desc" id="tacticsStepDesc"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Военное искусство Эллады и Персии -->
+    <section class="arsenal-section" id="arsenal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Оружие, флот и тактика V века до н. э.</p>
+            <h2 class="section-title">Военное искусство Эллады и Персии</h2>
+          </div>
+          <p class="section-subtitle">
+            Почему небольшие греческие полисы сумели остановить могущественную державу Ахеменидов на суше и на море.
+          </p>
+        </div>
+
+        <div class="arsenal-shell">
+          <div class="arsenal-tabs" role="tablist" aria-label="Разделы военного искусства">
+            <button type="button" class="arsenal-tab is-active" data-tab="hoplite" role="tab" aria-selected="true">
+              <span class="tab-num">I</span>
+              <span>Греческий гоплит и фаланга</span>
+            </button>
+            <button type="button" class="arsenal-tab" data-tab="trireme" role="tab" aria-selected="false">
+              <span class="tab-num">II</span>
+              <span>Боевая триера</span>
+            </button>
+            <button type="button" class="arsenal-tab" data-tab="comparison" role="tab" aria-selected="false">
+              <span class="tab-num">III</span>
+              <span>Эллада против Персии</span>
+            </button>
+          </div>
+
+          <div class="arsenal-panel" id="arsenalPanel" aria-live="polite">
+            <!-- Рендерится в app.js -->
+          </div>
+        </div>
+
+        <!-- Ключевые понятия эпохи -->
+        <div class="glossary-block">
+          <div class="glossary-head">
+            <h3 class="glossary-title">Словарь эпохи греко-персидских войн</h3>
+            <span class="glossary-sub">Главные исторические термины</span>
+          </div>
+          <div class="glossary-grid" id="glossaryGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="meander-divider" aria-hidden="true"></div>
+
+    <!-- Лента времени греко-персидских войн -->
+    <section class="timeline-section" id="timeline">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Хроника полувекового противостояния</p>
+            <h2 class="section-title">Хронология греко-персидских войн</h2>
+          </div>
+          <p class="section-subtitle">
+            Нажмите на любую дату, чтобы проследить связь главных событий от Ионийского восстания до Каллиева мира.
+          </p>
+        </div>
+
+        <div class="timeline-track" id="timelineTrack" role="tablist" aria-label="Хронология греко-персидских войн">
+          <!-- Генерируется из TIMELINE_EVENTS -->
+        </div>
+
+        <div class="timeline-detail" id="timelineDetail" aria-live="polite">
+          <!-- Детали выбранного события -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Викторина -->
+    <section class="quiz-section" id="quiz">
+      <div class="container">
+        <div class="quiz-card">
+          <div class="quiz-header">
+            <div>
+              <p class="eyebrow">Историческая викторина</p>
+              <h2 class="section-title" id="quizHeading">Проверьте свои знания</h2>
+            </div>
+            <div class="quiz-progress-dots" id="quizDots" aria-label="Прогресс викторины"></div>
+          </div>
+
+          <div id="quizBody" class="quiz-body">
+            <!-- Рендерится в app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="meander-divider" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">История в лицах · Герои греко-персидских войн</p>
+        <p class="footer-note">
+          Интерактивный исторический проект о героях, сражениях и военном искусстве Древней Греции (499–449 гг. до н. э.).
+        </p>
+      </div>
+      <div class="footer-links" id="footerHeroLinks">
+        <!-- Быстрые ссылки на героев -->
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
